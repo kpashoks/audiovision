@@ -35,6 +35,7 @@ temp/server-old.js
 *.pem
 
 # local env files
+.env
 .env*.local
 *.key
 *-key.txt
