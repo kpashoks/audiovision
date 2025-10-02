@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioVision Pro - Free Tier</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        
+        .tab-navigation {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+        
+        .tab-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #64748b;
+            font-weight: 500;
+            white-space: nowrap;
+            min-width: fit-content;
+        }
+        
+        .tab-button:hover {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        
+        .tab-button.active {
+            background: #4f46e5;
+            color: white;
+            border-bottom: 3px solid #3b82f6;
+        }
+        
+        .tab-content {
+            padding: 2rem;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4f46e5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .button-secondary {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        
+        .button-secondary:hover {
+            background: #f1f5f9;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #4f46e5;
+            background: #f0f9ff;
+        }
+        
+        .file-upload-area.dragover {
+            border-color: #4f46e5;
+            background: #eff6ff;
+            transform: scale(1.02);
+        }
+        
+        .recording-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .record-button {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .record-button.recording {
+            background: #ef4444;
+            animation: pulse 2s infinite;
+        }
+        
+        .record-button.stopped {
+            background: #22c55e;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            background: #f8fafc;
+        }
+        
+        .file-info {
+            flex: 1;
+        }
+        
+        .file-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .file-meta {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .processing-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-processing {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .status-completed {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .status-failed {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .queue-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .queue-progress {
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .search-bar:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .filter-tab.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+        
+        .upgrade-banner {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .limit-warning {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            color: #92400e;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .waveform {
+            height: 100px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+        
+        .chunk-status {
+            display: flex;
+            gap: 2px;
+            margin-top: 0.5rem;
+        }
+        
+        .chunk {
+            height: 4px;
+            width: 20px;
+            border-radius: 2px;
+            background: #e2e8f0;
+        }
+        
+        .chunk.processing {
+            background: #3b82f6;
+            animation: pulse 1s infinite;
+        }
+        
+        .chunk.completed {
+            background: #22c55e;
+        }
+        
+        .chunk.failed {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Mock data and utilities
+        const generateId = () => Math.random().toString(36).substr(2, 9);
+        
+        const formatFileSize = (bytes) => {
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            if (bytes === 0) return '0 Bytes';
+            const i = Math.floor(Math.log(bytes) / Math.log(1024));
+            return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
+        };
+        
+        const formatDuration = (seconds) => {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            if (hrs > 0) {
+                return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        };
+
+        // Chunking utility for large files
+        const createFileChunks = (file, chunkSize = 5 * 60) => { // 5 minute chunks
+            const chunks = [];
+            const duration = file.duration || 300; // Default 5 minutes if unknown
+            const numChunks = Math.ceil(duration / chunkSize);
+            
+            for (let i = 0; i < numChunks; i++) {
+                chunks.push({
+                    id: generateId(),
+                    index: i,
+                    startTime: i * chunkSize,
+                    endTime: Math.min((i + 1) * chunkSize, duration),
+                    status: 'pending',
+                    progress: 0
+                });
+            }
+            return chunks;
+        };
+
+        // Main App Component
+        const AudioVideoApp = () => {
+            const [activeTab, setActiveTab] = useState('dashboard');
+            const [files, setFiles] = useState([]);
+            const [processingQueue, setProcessingQueue] = useState([]);
+            const [isRecording, setIsRecording] = useState(false);
+            const [recordingTime, setRecordingTime] = useState(0);
+            const [searchQuery, setSearchQuery] = useState('');
+            const [filterType, setFilterType] = useState('all');
+            const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+            const [mediaRecorder, setMediaRecorder] = useState(null);
+            const [recordedChunks, setRecordedChunks] = useState([]);
+            const [lastRecording, setLastRecording] = useState(null);
+            const [currentlyPlaying, setCurrentlyPlaying] = useState(null);
+            const [playbackTime, setPlaybackTime] = useState(0);
+            const [youtubeUrl, setYoutubeUrl] = useState('');
+            const [editingFile, setEditingFile] = useState(null);
+            const [newFileName, setNewFileName] = useState('');
+            
+            // Free tier limits
+            const FREE_TIER_LIMITS = {
+                monthlyHours: 5,
+                maxFileSize: 100 * 1024 * 1024, // 100MB
+                maxStorage: 5 * 1024 * 1024 * 1024 // 5GB
+            };
+            
+            const [usage, setUsage] = useState({
+                monthlyHours: 2.5,
+                storageUsed: 1.2 * 1024 * 1024 * 1024 // 1.2GB
+            });
+            
+            useEffect(() => {
+                let interval;
+                if (isRecording) {
+                    interval = setInterval(() => {
+                        setRecordingTime(prev => prev + 1);
+                    }, 1000);
+                }
+                return () => clearInterval(interval);
+            }, [isRecording]);
+
+            // File Processing Simulation
+            const processFile = async (file, source = 'uploaded') => {
+                const fileItem = {
+                    id: generateId(),
+                    name: file.name || `YouTube Video - ${Date.now()}`,
+                    size: file.size || Math.floor(Math.random() * 50000000), // Random size for YouTube
+                    type: file.type || 'video/mp4',
+                    duration: Math.floor(Math.random() * 3600), // Random duration
+                    createdAt: new Date(),
+                    status: 'pending',
+                    chunks: (file.size || 50000000) > 10 * 1024 * 1024 ? createFileChunks(file) : null,
+                    transcription: null,
+                    summary: null,
+                    audioUrl: file.audioUrl || null,
+                    youtubeUrl: file.youtubeUrl || null,
+                    source: source // 'uploaded', 'recorded', 'youtube'
+                };
+                
+                setFiles(prev => [...prev, fileItem]);
+                setProcessingQueue(prev => [...prev, { ...fileItem, progress: 0 }]);
+                
+                // Simulate processing with chunking for large files
+                if (fileItem.chunks) {
+                    await processLargeFile(fileItem);
+                } else {
+                    await processSmallFile(fileItem);
+                }
+            };
+            
+            const processLargeFile = async (file) => {
+                setFiles(prev => prev.map(f => 
+                    f.id === file.id ? { ...f, status: 'processing' } : f
+                ));
+                
+                // Process each chunk
+                for (let i = 0; i < file.chunks.length; i++) {
+                    const chunk = file.chunks[i];
+                    
+                    // Update chunk status
+                    setFiles(prev => prev.map(f => {
+                        if (f.id === file.id) {
+                            const updatedChunks = [...f.chunks];
+                            updatedChunks[i] = { ...chunk, status: 'processing' };
+                            return { ...f, chunks: updatedChunks };
+                        }
+                        return f;
+                    }));
+                    
+                    // Simulate chunk processing time
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Complete chunk
+                    setFiles(prev => prev.map(f => {
+                        if (f.id === file.id) {
+                            const updatedChunks = [...f.chunks];
+                            updatedChunks[i] = { ...chunk, status: 'completed', progress: 100 };
+                            return { ...f, chunks: updatedChunks };
+                        }
+                        return f;
+                    }));
+                    
+                    // Update overall progress
+                    const progress = ((i + 1) / file.chunks.length) * 100;
+                    setProcessingQueue(prev => prev.map(item =>
+                        item.id === file.id ? { ...item, progress } : item
+                    ));
+                }
+                
+                // Complete file processing
+                setFiles(prev => prev.map(f => 
+                    f.id === file.id ? { 
+                        ...f, 
+                        status: 'completed',
+                        transcription: 'This is a sample transcription of the audio content...',
+                        summary: 'Key points: Meeting discussed quarterly goals and budget allocation.'
+                    } : f
+                ));
+                
+                setProcessingQueue(prev => prev.filter(item => item.id !== file.id));
+            };
+            
+            const processSmallFile = async (file) => {
+                setFiles(prev => prev.map(f => 
+                    f.id === file.id ? { ...f, status: 'processing' } : f
+                ));
+                
+                // Simulate progress updates
+                for (let progress = 0; progress <= 100; progress += 20) {
+                    setProcessingQueue(prev => prev.map(item =>
+                        item.id === file.id ? { ...item, progress } : item
+                    ));
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+                
+                // Complete processing
+                setFiles(prev => prev.map(f => 
+                    f.id === file.id ? { 
+                        ...f, 
+                        status: 'completed',
+                        transcription: 'This is a sample transcription of the audio content...',
+                        summary: 'Key points: Discussion about project timeline and deliverables.'
+                    } : f
+                ));
+                
+                setProcessingQueue(prev => prev.filter(item => item.id !== file.id));
+            };
+
+            // Recording Functions
+            const startRecording = async () => {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ 
+                        audio: true, 
+                        video: false 
+                    });
+                    
+                    const recorder = new MediaRecorder(stream);
+                    const chunks = [];
+                    
+                    recorder.ondataavailable = (event) => {
+                        if (event.data.size > 0) {
+                            chunks.push(event.data);
+                        }
+                    };
+                    
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(blob);
+                        const file = new File([blob], `recording-${Date.now()}.webm`, { 
+                            type: 'audio/webm' 
+                        });
+                        file.audioUrl = audioUrl;
+                        setLastRecording({ file, audioUrl });
+                        processFile(file, 'recorded');
+                    };
+                    
+                    setMediaRecorder(recorder);
+                    setRecordedChunks(chunks);
+                    recorder.start();
+                    setIsRecording(true);
+                    setRecordingTime(0);
+                } catch (error) {
+                    console.error('Error starting recording:', error);
+                    alert('Could not start recording. Please ensure microphone permissions are granted.');
+                }
+            };
+            
+            const stopRecording = () => {
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                    setIsRecording(false);
+                    setMediaRecorder(null);
+                }
+            };
+
+            // YouTube URL Processing
+            const processYouTubeUrl = async () => {
+                if (!youtubeUrl.trim()) {
+                    alert('Please enter a valid YouTube URL');
+                    return;
+                }
+                
+                // Basic YouTube URL validation
+                const youtubeRegex = /^(https?\:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+/;
+                if (!youtubeRegex.test(youtubeUrl)) {
+                    alert('Please enter a valid YouTube URL');
+                    return;
+                }
+                
+                // Extract video title from URL (simplified)
+                const videoId = youtubeUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
+                const title = `YouTube Video ${videoId ? videoId[1].substring(0, 8) : Date.now()}`;
+                
+                const fakeFile = {
+                    name: title,
+                    size: Math.floor(Math.random() * 100000000) + 50000000, // 50-150MB
+                    type: 'video/mp4',
+                    youtubeUrl: youtubeUrl,
+                    audioUrl: null // YouTube processing would extract audio
+                };
+                
+                await processFile(fakeFile, 'youtube');
+                setYoutubeUrl('');
+                alert('YouTube video added to processing queue!');
+            };
+
+            // Audio Playback Functions
+            const playAudio = (audioUrl, fileId) => {
+                if (currentlyPlaying && currentlyPlaying.fileId === fileId) {
+                    // Stop current playback
+                    currentlyPlaying.audio.pause();
+                    currentlyPlaying.audio.currentTime = 0;
+                    setCurrentlyPlaying(null);
+                    setPlaybackTime(0);
+                    return;
+                }
+                
+                // Stop any current playback
+                if (currentlyPlaying) {
+                    currentlyPlaying.audio.pause();
+                }
+                
+                const audio = new Audio(audioUrl);
+                audio.addEventListener('timeupdate', () => {
+                    setPlaybackTime(audio.currentTime);
+                });
+                
+                audio.addEventListener('ended', () => {
+                    setCurrentlyPlaying(null);
+                    setPlaybackTime(0);
+                });
+                
+                audio.play();
+                setCurrentlyPlaying({ audio, fileId });
+            };
+
+            // File Management Functions
+            const startRenaming = (file) => {
+                setEditingFile(file);
+                setNewFileName(file.name);
+            };
+            
+            const saveRename = () => {
+                if (!newFileName.trim()) {
+                    alert('Please enter a valid name');
+                    return;
+                }
+                
+                setFiles(prev => prev.map(f => 
+                    f.id === editingFile.id ? { ...f, name: newFileName.trim() } : f
+                ));
+                
+                setEditingFile(null);
+                setNewFileName('');
+            };
+            
+            const cancelRename = () => {
+                setEditingFile(null);
+                setNewFileName('');
+            };
+            
+            const deleteFile = (fileId) => {
+                if (confirm('Are you sure you want to delete this file? This action cannot be undone.')) {
+                    setFiles(prev => prev.filter(f => f.id !== fileId));
+                    
+                    // Stop playback if this file is currently playing
+                    if (currentlyPlaying && currentlyPlaying.fileId === fileId) {
+                        currentlyPlaying.audio.pause();
+                        setCurrentlyPlaying(null);
+                        setPlaybackTime(0);
+                    }
+                }
+            };
+            const handleFileUpload = (uploadedFiles) => {
+                Array.from(uploadedFiles).forEach(file => {
+                    // Check file size limit for free tier
+                    if (file.size > FREE_TIER_LIMITS.maxFileSize) {
+                        alert(`File "${file.name}" exceeds free tier limit of 100MB. Upgrade to Premium for larger files.`);
+                        setShowUpgradeModal(true);
+                        return;
+                    }
+                    
+                    processFile(file);
+                });
+            };
+
+            // Filter files based on search and filter type
+            const filteredFiles = files.filter(file => {
+                const matchesSearch = file.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    (file.transcription && file.transcription.toLowerCase().includes(searchQuery.toLowerCase()));
+                
+                const matchesFilter = filterType === 'all' || file.status === filterType;
+                
+                return matchesSearch && matchesFilter;
+            });
+
+            // Tab Components
+            const DashboardTab = () => (
+                <div>
+                    <div className="upgrade-banner">
+                        <h3>🎉 Welcome to AudioVision Pro - Free Tier</h3>
+                        <p>Process up to 5 hours of audio/video monthly with files up to 100MB</p>
+                        <button className="button button-secondary" style={{marginTop: '0.5rem'}} 
+                                onClick={() => setShowUpgradeModal(true)}>
+                            Upgrade to Premium
+                        </button>
+                    </div>
+                    
+                    <div className="stats-grid">
+                        <div className="stat-card">
+                            <div className="stat-number">{files.length}</div>
+                            <div className="stat-label">Total Files</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">{files.filter(f => f.status === 'completed').length}</div>
+                            <div className="stat-label">Processed</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">{processingQueue.length}</div>
+                            <div className="stat-label">In Queue</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">{formatFileSize(usage.storageUsed)}</div>
+                            <div className="stat-label">Storage Used</div>
+                        </div>
+                    </div>
+
+                    <div className="card">
+                        <h3>Monthly Usage</h3>
+                        <div style={{marginBottom: '1rem'}}>
+                            <div style={{display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem'}}>
+                                <span>Processing Time</span>
+                                <span>{usage.monthlyHours.toFixed(1)}/{FREE_TIER_LIMITS.monthlyHours} hours</span>
+                            </div>
+                            <div className="progress-bar">
+                                <div className="progress-fill" 
+                                     style={{width: `${(usage.monthlyHours / FREE_TIER_LIMITS.monthlyHours) * 100}%`}}></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div style={{display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem'}}>
+                                <span>Storage</span>
+                                <span>{formatFileSize(usage.storageUsed)}/{formatFileSize(FREE_TIER_LIMITS.maxStorage)}</span>
+                            </div>
+                            <div className="progress-bar">
+                                <div className="progress-fill" 
+                                     style={{width: `${(usage.storageUsed / FREE_TIER_LIMITS.maxStorage) * 100}%`}}></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {processingQueue.length > 0 && (
+                        <div className="card">
+                            <h3>Processing Queue</h3>
+                            {processingQueue.map(item => (
+                                <div key={item.id} className="queue-item">
+                                    <div className="file-info">
+                                        <div className="file-name">{item.name}</div>
+                                        <div className="file-meta">{formatFileSize(item.size)}</div>
+                                        {item.chunks && (
+                                            <div className="chunk-status">
+                                                {item.chunks.map(chunk => (
+                                                    <div key={chunk.id} 
+                                                         className={`chunk ${chunk.status}`}></div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div style={{minWidth: '100px'}}>
+                                        <div className="progress-bar queue-progress">
+                                            <div className="progress-fill" 
+                                                 style={{width: `${item.progress}%`}}></div>
+                                        </div>
+                                        <div style={{textAlign: 'center', fontSize: '0.8rem', color: '#64748b'}}>
+                                            {item.progress.toFixed(0)}%
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    <div className="card">
+                        <h3>Quick Actions</h3>
+                        <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}>
+                            <button className="button" onClick={() => setActiveTab('capture')}>
+                                📹 Record Now
+                            </button>
+                            <button className="button button-secondary" onClick={() => setActiveTab('capture')}>
+                                📁 Upload File
+                            </button>
+                            <button className="button button-secondary" onClick={() => setActiveTab('library')}>
+                                📚 View Library
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const CaptureTab = () => (
+                <div>
+                    <div className="card">
+                        <h3>Audio Recording</h3>
+                        <div className="recording-controls">
+                            <button 
+                                className={`record-button ${isRecording ? 'recording' : 'stopped'}`}
+                                onClick={isRecording ? stopRecording : startRecording}
+                            >
+                                {isRecording ? '⏹️' : '🎤'}
+                            </button>
+                            <div>
+                                <div style={{fontSize: '1.2rem', fontWeight: '600'}}>
+                                    {formatDuration(recordingTime)}
+                                </div>
+                                <div style={{fontSize: '0.9rem', color: '#64748b'}}>
+                                    {isRecording ? 'Recording...' : 'Ready to record'}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {isRecording && (
+                            <div className="waveform">
+                                🎵 Recording audio waveform...
+                            </div>
+                        )}
+                        
+                        {lastRecording && !isRecording && (
+                            <div className="card" style={{background: '#f0f9ff', marginTop: '1rem'}}>
+                                <h4>Last Recording</h4>
+                                <div style={{display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.5rem'}}>
+                                    <button 
+                                        className="button button-secondary"
+                                        onClick={() => playAudio(lastRecording.audioUrl, 'last-recording')}
+                                    >
+                                        {currentlyPlaying && currentlyPlaying.fileId === 'last-recording' ? '⏸️ Stop' : '▶️ Play'}
+                                    </button>
+                                    <div>
+                                        <div style={{fontSize: '0.9rem', fontWeight: '500'}}>
+                                            {lastRecording.file.name}
+                                        </div>
+                                        {currentlyPlaying && currentlyPlaying.fileId === 'last-recording' && (
+                                            <div style={{fontSize: '0.8rem', color: '#64748b'}}>
+                                                Playing: {formatDuration(Math.floor(playbackTime))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="card">
+                        <h3>YouTube URL Processing</h3>
+                        <p style={{color: '#64748b', marginBottom: '1rem'}}>
+                            Enter a YouTube URL to extract audio and process the content
+                        </p>
+                        <div style={{display: 'flex', gap: '1rem', marginBottom: '1rem'}}>
+                            <input 
+                                type="url"
+                                className="search-bar"
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                value={youtubeUrl}
+                                onChange={(e) => setYoutubeUrl(e.target.value)}
+                                style={{flex: 1, margin: 0}}
+                            />
+                            <button 
+                                className="button" 
+                                onClick={processYouTubeUrl}
+                                disabled={!youtubeUrl.trim()}
+                            >
+                                🎬 Process Video
+                            </button>
+                        </div>
+                        <div style={{fontSize: '0.8rem', color: '#64748b'}}>
+                            <strong>Supported:</strong> YouTube videos, YouTube Shorts, unlisted videos (public content only)
+                        </div>
+                    </div>
+
+                    <div className="card">
+                        <h3>File Upload</h3>
+                        <div 
+                            className="file-upload-area"
+                            onDragOver={(e) => {
+                                e.preventDefault();
+                                e.currentTarget.classList.add('dragover');
+                            }}
+                            onDragLeave={(e) => {
+                                e.currentTarget.classList.remove('dragover');
+                            }}
+                            onDrop={(e) => {
+                                e.preventDefault();
+                                e.currentTarget.classList.remove('dragover');
+                                handleFileUpload(e.dataTransfer.files);
+                            }}
+                            onClick={() => document.getElementById('file-input').click()}
+                        >
+                            <div style={{fontSize: '3rem', marginBottom: '1rem'}}>📁</div>
+                            <h4>Drop files here or click to browse</h4>
+                            <p style={{color: '#64748b', marginTop: '0.5rem'}}>
+                                Supports MP3, WAV, M4A, MP4, MOV (max 100MB in free tier)
+                            </p>
+                        </div>
+                        <input 
+                            id="file-input"
+                            type="file"
+                            multiple
+                            accept="audio/*,video/*"
+                            style={{display: 'none'}}
+                            onChange={(e) => handleFileUpload(e.target.files)}
+                        />
+                    </div>
+                </div>
+            );
+
+            const LibraryTab = () => (
+                <div>
+                    <div className="card">
+                        <input 
+                            type="text"
+                            className="search-bar"
+                            placeholder="Search files and transcriptions..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                        
+                        <div className="filter-tabs">
+                            {['all', 'pending', 'processing', 'completed', 'failed'].map(filter => (
+                                <button 
+                                    key={filter}
+                                    className={`filter-tab ${filterType === filter ? 'active' : ''}`}
+                                    onClick={() => setFilterType(filter)}
+                                >
+                                    {filter.charAt(0).toUpperCase() + filter.slice(1)}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {filteredFiles.length === 0 ? (
+                        <div className="card" style={{textAlign: 'center', padding: '3rem'}}>
+                            <div style={{fontSize: '3rem', marginBottom: '1rem'}}>📂</div>
+                            <h3>No files found</h3>
+                            <p style={{color: '#64748b', marginBottom: '1rem'}}>
+                                {files.length === 0 
+                                    ? 'Upload your first audio or video file to get started'
+                                    : 'Try adjusting your search or filter criteria'
+                                }
+                            </p>
+                            {files.length === 0 && (
+                                <button className="button" onClick={() => setActiveTab('capture')}>
+                                    📁 Upload Files
+                                </button>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="card">
+                            <h3>Your Files ({filteredFiles.length})</h3>
+                            {filteredFiles.map(file => (
+                                <div key={file.id} className="file-item">
+                                    <div style={{fontSize: '2rem'}}>
+                                        {file.source === 'youtube' ? '🎬' : 
+                                         file.source === 'recorded' ? '🎤' :
+                                         file.type?.startsWith('video') ? '🎥' : '🎵'}
+                                    </div>
+                                    <div className="file-info" style={{flex: 1}}>
+                                        {editingFile && editingFile.id === file.id ? (
+                                            <div style={{display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem'}}>
+                                                <input 
+                                                    type="text"
+                                                    value={newFileName}
+                                                    onChange={(e) => setNewFileName(e.target.value)}
+                                                    style={{
+                                                        padding: '0.25rem 0.5rem',
+                                                        border: '1px solid #4f46e5',
+                                                        borderRadius: '4px',
+                                                        flex: 1
+                                                    }}
+                                                    onKeyPress={(e) => e.key === 'Enter' && saveRename()}
+                                                />
+                                                <button 
+                                                    className="button"
+                                                    style={{padding: '0.25rem 0.5rem', fontSize: '0.8rem'}}
+                                                    onClick={saveRename}
+                                                >
+                                                    ✓
+                                                </button>
+                                                <button 
+                                                    className="button button-secondary"
+                                                    style={{padding: '0.25rem 0.5rem', fontSize: '0.8rem'}}
+                                                    onClick={cancelRename}
+                                                >
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div className="file-name">{file.name}</div>
+                                        )}
+                                        
+                                        <div className="file-meta">
+                                            {formatFileSize(file.size)} • {formatDuration(file.duration)} • {file.createdAt.toLocaleDateString()}
+                                            {file.source === 'youtube' && (
+                                                <span style={{marginLeft: '0.5rem', color: '#dc2626'}}>• YouTube</span>
+                                            )}
+                                            {file.source === 'recorded' && (
+                                                <span style={{marginLeft: '0.5rem', color: '#059669'}}>• Recorded</span>
+                                            )}
+                                        </div>
+                                        
+                                        {file.chunks && (
+                                            <div className="chunk-status" style={{marginTop: '0.5rem'}}>
+                                                {file.chunks.map(chunk => (
+                                                    <div key={chunk.id} 
+                                                         className={`chunk ${chunk.status}`}
+                                                         title={`Chunk ${chunk.index + 1}: ${chunk.status}`}></div>
+                                                ))}
+                                            </div>
+                                        )}
+                                        
+                                        {(file.audioUrl || file.source === 'youtube') && file.status === 'completed' && (
+                                            <div style={{marginTop: '0.5rem'}}>
+                                                <button 
+                                                    className="button button-secondary"
+                                                    style={{padding: '0.25rem 0.75rem', fontSize: '0.8rem'}}
+                                                    onClick={() => file.audioUrl ? 
+                                                        playAudio(file.audioUrl, file.id) : 
+                                                        alert('Audio playback would be available after YouTube processing')
+                                                    }
+                                                    disabled={!file.audioUrl && file.source === 'youtube'}
+                                                >
+                                                    {currentlyPlaying && currentlyPlaying.fileId === file.id ? '⏸️ Stop' : '▶️ Play'}
+                                                </button>
+                                                {currentlyPlaying && currentlyPlaying.fileId === file.id && (
+                                                    <span style={{marginLeft: '0.5rem', fontSize: '0.8rem', color: '#64748b'}}>
+                                                        {formatDuration(Math.floor(playbackTime))}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
+                                        <span className={`processing-status status-${file.status}`}>
+                                            {file.status}
+                                        </span>
+                                        <div style={{display: 'flex', gap: '0.25rem'}}>
+                                            <button 
+                                                className="button button-secondary"
+                                                style={{padding: '0.5rem', fontSize: '0.8rem'}}
+                                                onClick={() => startRenaming(file)}
+                                                title="Rename file"
+                                            >
+                                                ✏️
+                                            </button>
+                                            <button 
+                                                className="button"
+                                                style={{padding: '0.5rem', fontSize: '0.8rem', background: '#ef4444'}}
+                                                onClick={() => deleteFile(file.id)}
+                                                title="Delete file"
+                                            >
+                                                🗑️
+                                            </button>
+                                            {file.status === 'completed' && (
+                                                <button className="button button-secondary"
+                                                        style={{padding: '0.5rem', fontSize: '0.8rem'}}
+                                                        onClick={() => setActiveTab('process')}>
+                                                    View Results
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            );
+
+            const ProcessTab = () => {
+                const completedFiles = files.filter(f => f.status === 'completed');
+                
+                return (
+                    <div>
+                        {completedFiles.length === 0 ? (
+                            <div className="card" style={{textAlign: 'center', padding: '3rem'}}>
+                                <div style={{fontSize: '3rem', marginBottom: '1rem'}}>🤖</div>
+                                <h3>No processed files yet</h3>
+                                <p style={{color: '#64748b', marginBottom: '1rem'}}>
+                                    Upload and process files to see transcriptions and summaries here
+                                </p>
+                                <button className="button" onClick={() => setActiveTab('capture')}>
+                                    📁 Upload Files
+                                </button>
+                            </div>
+                        ) : (
+                            <>
+                                <div className="card">
+                                    <h3>Processing Results ({completedFiles.length} files)</h3>
+                                    <p style={{color: '#64748b', marginBottom: '1rem'}}>
+                                        View and manage your processed content
+                                    </p>
+                                </div>
+
+                                {completedFiles.map(file => (
+                                    <div key={file.id} className="card">
+                                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem'}}>
+                                            <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
+                                                <span style={{fontSize: '1.5rem'}}>
+                                                    {file.source === 'youtube' ? '🎬' : 
+                                                     file.source === 'recorded' ? '🎤' :
+                                                     file.type?.startsWith('video') ? '🎥' : '🎵'}
+                                                </span>
+                                                <h4>{file.name}</h4>
+                                            </div>
+                                            <div style={{display: 'flex', gap: '0.5rem'}}>
+                                                {(file.audioUrl || file.source === 'youtube') && (
+                                                    <button 
+                                                        className="button button-secondary"
+                                                        onClick={() => file.audioUrl ? 
+                                                            playAudio(file.audioUrl, file.id) : 
+                                                            alert('Audio playback would be available after YouTube processing')
+                                                        }
+                                                        disabled={!file.audioUrl && file.source === 'youtube'}
+                                                    >
+                                                        {currentlyPlaying && currentlyPlaying.fileId === file.id ? '⏸️ Stop' : '▶️ Play'}
+                                                    </button>
+                                                )}
+                                                <button className="button button-secondary">
+                                                    📥 Export
+                                                </button>
+                                                <button className="button button-secondary">
+                                                    🔗 Share
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        {currentlyPlaying && currentlyPlaying.fileId === file.id && (
+                                            <div style={{
+                                                background: '#eff6ff', 
+                                                padding: '0.75rem', 
+                                                borderRadius: '6px',
+                                                marginBottom: '1rem',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '1rem'
+                                            }}>
+                                                <div style={{fontSize: '1rem'}}>🎵 Now Playing</div>
+                                                <div style={{fontSize: '0.9rem', color: '#1e40af'}}>
+                                                    {formatDuration(Math.floor(playbackTime))} / {formatDuration(file.duration)}
+                                                </div>
+                                                <div className="progress-bar" style={{flex: 1}}>
+                                                    <div className="progress-fill" 
+                                                         style={{width: `${(playbackTime / file.duration) * 100}%`}}></div>
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {file.transcription && (
+                                            <div style={{marginBottom: '1.5rem'}}>
+                                                <h5 style={{marginBottom: '0.5rem', color: '#4f46e5'}}>Transcription</h5>
+                                                <div style={{
+                                                    background: '#f8fafc', 
+                                                    padding: '1rem', 
+                                                    borderRadius: '6px',
+                                                    border: '1px solid #e2e8f0',
+                                                    fontSize: '0.9rem',
+                                                    lineHeight: '1.6'
+                                                }}>
+                                                    {file.transcription}
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {file.summary && (
+                                            <div>
+                                                <h5 style={{marginBottom: '0.5rem', color: '#7c3aed'}}>Summary</h5>
+                                                <div style={{
+                                                    background: '#faf5ff', 
+                                                    padding: '1rem', 
+                                                    borderRadius: '6px',
+                                                    border: '1px solid #e9d5ff',
+                                                    fontSize: '0.9rem',
+                                                    lineHeight: '1.6'
+                                                }}>
+                                                    {file.summary}
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {file.chunks && (
+                                            <div style={{marginTop: '1rem'}}>
+                                                <h6 style={{marginBottom: '0.5rem', color: '#64748b'}}>
+                                                    Processing Details ({file.chunks.length} chunks)
+                                                </h6>
+                                                <div className="chunk-status">
+                                                    {file.chunks.map(chunk => (
+                                                        <div key={chunk.id} 
+                                                             className={`chunk ${chunk.status}`}
+                                                             title={`Chunk ${chunk.index + 1} (${chunk.startTime}s-${chunk.endTime}s): ${chunk.status}`}
+                                                             style={{width: '30px', height: '6px'}}></div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+
+                                <div className="limit-warning">
+                                    <strong>Free Tier Limitations:</strong> Upgrade to Premium for advanced AI analysis, 
+                                    custom prompts, speaker identification, and batch processing.
+                                </div>
+                            </>
+                        )}
+                    </div>
+                );
+            };
+
+            const UpgradeModal = () => (
+                <div className="modal" onClick={() => setShowUpgradeModal(false)}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <h2 style={{marginBottom: '1rem'}}>🚀 Upgrade to Premium</h2>
+                        
+                        <div style={{marginBottom: '2rem'}}>
+                            <h4 style={{marginBottom: '1rem'}}>Current Plan: Free Tier</h4>
+                            <ul style={{listStyle: 'none', padding: 0}}>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ✅ 5 hours monthly processing
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ✅ Files up to 100MB
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ✅ Basic transcription & summaries
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ✅ 5GB storage
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style={{background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)', 
+                                    color: 'white', padding: '1.5rem', borderRadius: '8px', marginBottom: '2rem'}}>
+                            <h4 style={{marginBottom: '1rem'}}>Premium Plan - $19.99/month</h4>
+                            <ul style={{listStyle: 'none', padding: 0}}>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ 50 hours monthly processing
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ Files up to 2GB
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ Advanced AI analysis
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ Speaker identification
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ Custom analysis prompts
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ Priority processing (2x faster)
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ 100GB cloud storage
+                                </li>
+                                <li style={{padding: '0.5rem 0', display: 'flex', alignItems: 'center'}}>
+                                    ⭐ API access
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style={{display: 'flex', gap: '1rem', justifyContent: 'flex-end'}}>
+                            <button className="button button-secondary" 
+                                    onClick={() => setShowUpgradeModal(false)}>
+                                Maybe Later
+                            </button>
+                            <button className="button" 
+                                    onClick={() => {
+                                        alert('Premium upgrade functionality would be implemented with Stripe/RevenueCat integration');
+                                        setShowUpgradeModal(false);
+                                    }}>
+                                Start Free Trial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            // Tab configuration
+            const tabs = [
+                { id: 'dashboard', label: 'Dashboard', icon: '🏠' },
+                { id: 'capture', label: 'Capture', icon: '🎤' },
+                { id: 'library', label: 'Library', icon: '📚' },
+                { id: 'process', label: 'Process', icon: '🤖' }
+            ];
+
+            const renderTabContent = () => {
+                switch (activeTab) {
+                    case 'dashboard': return <DashboardTab />;
+                    case 'capture': return <CaptureTab />;
+                    case 'library': return <LibraryTab />;
+                    case 'process': return <ProcessTab />;
+                    default: return <DashboardTab />;
+                }
+            };
+
+            return (
+                <div className="app-container">
+                    <header className="header">
+                        <h1>AudioVision Pro</h1>
+                        <div className="subtitle">AI-Powered Audio & Video Processing Platform</div>
+                    </header>
+                    
+                    <nav className="tab-navigation">
+                        {tabs.map(tab => (
+                            <button
+                                key={tab.id}
+                                className={`tab-button ${activeTab === tab.id ? 'active' : ''}`}
+                                onClick={() => setActiveTab(tab.id)}
+                            >
+                                <span>{tab.icon}</span>
+                                <span>{tab.label}</span>
+                            </button>
+                        ))}
+                    </nav>
+                    
+                    <main className="tab-content">
+                        {renderTabContent()}
+                    </main>
+                    
+                    {showUpgradeModal && <UpgradeModal />}
+                </div>
+            );
+        };
+
+        // Render the app
+        ReactDOM.render(<AudioVideoApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+modular/
+archive/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*old.js
+server-old.js
+temp/server-old.js
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+*.key
+*-key.txt
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+".env" 
+".env.local" 
+".env.production" 
+
+# Ignore everything in temp/
+temp/*
+
+
